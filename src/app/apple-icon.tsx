@@ -3,15 +3,12 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
+/** Owner's J-house mark on cream. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#263D32" }}>
-        <svg width="96" height="128" viewBox="0 0 48 64" fill="none" stroke="#F6F3EC" strokeWidth="1.8" strokeLinecap="round">
-          <path d="M5 62V25a19 19 0 0 1 38 0v37" />
-          <path d="M29 17v23a8 8 0 0 1-16 0" />
-          <path d="M11 54h26M17 58.5h14" />
-        </svg>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#F3EEE8" }}>
+        <svg width="150" height="150" viewBox="0 0 256 256"><g transform="translate(-6.5 -4)"><path d="M44 161.8L99 130L184 179" fill="none" stroke="#B9A797" strokeWidth="6" strokeLinecap="square" /><path fill="#B9A797" d="M190 182C194 166 198 150 205 136L207.5 137C201 151 197 167 193.5 182Z M205 134C196 124 186 122 178 126C188 125 197 128 204 136Z M205 134C200 122 192 116 184 116C193 119 200 125 203.5 135Z M205 134C206 122 211 115 219 113C212 118 209 125 207 135Z M205 134C214 126 224 126 230 132C222 129 214 130 207 136Z M205 134C215 136 222 142 224 150C218 143 212 140 205.5 137Z" /><path fill="#9E7C63" d="M120 17H190V23C183 23 179 25 177 30V176C177 222 144 245 104 245C76 245 54 236 42 220C38 214 38 206 42 200C47 193 58 192 63 199C66 203 64 209 59 212C70 224 86 230 104 230C130 230 146 213 146 178V30C144 25 139 23 120 23Z M110 101L120 91V82H140V138H120V101Z M100 173h8.5v8.5H100Z M110.5 173h8.5v8.5h-8.5Z M100 183.5h8.5V192H100Z M110.5 183.5h8.5V192h-8.5Z" /></g></svg>
       </div>
     ),
     size,

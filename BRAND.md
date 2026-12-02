@@ -1,51 +1,40 @@
 # Juanjo Villa — Brand identity
 
-## Concept: “The Gate”
+## Logo
 
-The monogram is a single continuous idea drawn in three thin lines:
-
-1. **An arched doorway** — the entrance to a private retreat, echoing tropical and Balinese gateway architecture.
-2. **A J** — hung inside the arch like a figure standing in the doorway.
-3. **Two water lines** — the private pool, the calm horizon of Sanur.
-
-It avoids palm trees and clip-art; it reads as architecture, privacy and water. Strokes are hairline and round-capped, so the mark feels drawn rather than built.
-
-## Marks
+The owner's **Juanjo** mark: a classic serif **J** joined by a house roof with a chimney step, a 2×2 window and a palm. It is the Juanjo Properti logo with the sub-line set to **VILLA** for this site. Redrawn as clean vector (no live text; wordmark letters are outlined from Cormorant and Montserrat, both SIL Open Font License).
 
 | File | Use |
 | --- | --- |
-| `public/brand/logo-primary.svg` / `-ivory.svg` | Primary: monogram + stacked “JUANJO / VILLA · SANUR · BALI”. Footer, print, signage |
-| `public/brand/logo-secondary.svg` / `-ivory.svg` | Secondary: single-line wordmark. Navigation, tight spaces |
-| `public/brand/monogram.svg` / `-ivory.svg` | Monogram alone. Stamps, embossing, details |
-| `src/app/icon.svg`, `apple-icon.tsx` | Favicon / home-screen icon (ivory monogram on forest) |
+| `public/brand/logo-primary.svg` / `-ivory.svg` | Stacked: mark, JUANJO, ruled VILLA. Print, signage, documents |
+| `public/brand/logo-secondary.svg` / `-ivory.svg` | Horizontal: mark + JUANJO VILLA. Tight spaces |
+| `public/brand/monogram.svg` / `-ivory.svg` | Mark alone |
 | `public/brand/social-avatar.svg` | Social profile picture (1080×1080) |
-| `src/components/Logo.tsx` | React components (`Monogram`, `LogoPrimary`, `LogoInline`) — use these on the site |
+| `src/app/icon.svg`, `apple-icon.tsx`, `opengraph-image.tsx` | Favicon (simplified small cut: J + roof), home-screen icon, share image |
+| `src/components/Logo.tsx` | `Monogram`, `LogoPrimary`, `LogoInline` for the site (currentColor) |
 
-Clear space: at least the width of the arch on every side. Minimum size: monogram 16px tall on screen, 8mm in print.
-For print production, convert the wordmark text in the SVGs to outlines with the brand fonts installed.
+Minimum size: mark 16 px (favicon uses the simplified cut). Clear space: the width of the window on every side.
 
-## Colour
+## Colour (taken from the logo)
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| Warm ivory | `#F6F3EC` | Main background |
-| Ivory 2 | `#EFE9DE` | Alternate section background |
-| Sand beige | `#E5D9C8` | Soft surfaces, text on dark |
-| Deep forest | `#263D32` | Brand colour, buttons, dark sections |
-| Forest 2 | `#1B2C24` | Deepest shadow tone |
-| Warm charcoal | `#242522` | Body text, footer |
-| Stone | `#5F5E57` | Secondary text (AA on ivory) |
-| Muted bronze | `#A68B65` | Monogram on dark, hairlines, accents |
-| Bronze ink | `#7D6545` | Bronze for small text on light backgrounds (AA) |
+| Cream | `#F3EEE8` | Page background |
+| Stone | `#EAE2D8` | Alternate sections |
+| Mocha | `#9E7C63` | Logo, large headings, hairlines — never small text (3.3:1) |
+| Mocha ink | `#7A5C47` | Small labels on light (5.28:1 cream, 4.75:1 stone) |
+| Taupe | `#D9C7B4` | Text on espresso (7.87:1); roof/palm tone |
+| Espresso | `#3B2F28` | Body text (11.2:1), buttons, dark bands |
+| Muted | `#665E57` | Secondary text |
 
-Rules: no gradients as decoration, no neon, no gold foil effects. Bronze is an accent — never a large fill.
+Contrast verified with the ui-ux-pro-max checker and pinned by `src/lib/design.test.ts`.
 
 ## Typography
 
-- **Cormorant Garamond** (300/400/500) — headings, wordmark, storytelling. Light weight, tight leading.
-- **Jost** (300/400) — navigation, body, buttons. Uppercase labels use wide tracking (0.16–0.28em).
-- Chinese falls back to Noto Serif SC / Songti SC and PingFang SC / Microsoft YaHei with reduced tracking.
+- **Cormorant** (300–500): headings and the wordmark.
+- **Montserrat** (400/500): navigation, body, buttons, labels — sentence case.
+- Chinese falls back to Noto Serif SC / Songti SC and PingFang SC / Microsoft YaHei.
 
-## Voice
+## Signature
 
-Calm, warm, precise. Short sentences. Never overclaim: describe only what is confirmed.
+The **arch**: hero and page-hero photos sit in a semicircular-topped frame with a hairline inner border, revealed once on load. One arch per view; everything else stays quiet.
