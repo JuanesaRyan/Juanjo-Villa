@@ -9,13 +9,13 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function GalleryPage({ params }: LangParams) {
-  const { dict, photos, photo } = await loadPage(params);
+  const { dict, gallery, photo } = await loadPage(params);
   return (
     <>
       <PageHero eyebrow={dict.gallery.eyebrow} title={dict.gallery.title} intro={dict.gallery.intro} image={photo("pool2")} />
       <section className="section">
         <div className="container">
-          <Gallery photos={photos} labels={dict.gallery} placeholderLabel={dict.common.photoSoon} filterable />
+          <Gallery photos={gallery} labels={dict.gallery} placeholderLabel={dict.common.photoSoon} filterable />
         </div>
       </section>
     </>

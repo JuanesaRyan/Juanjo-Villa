@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function VillaPage({ params }: LangParams) {
   const { lang, dict, photo } = await loadPage(params);
   const v = dict.villaPage;
-  const images = [photo("exterior1"), photo("pool2"), photo("living1"), photo("bedroom2")];
+  const images = [photo("exterior1"), photo("pool2"), photo("living1"), photo("bedroom1")];
 
   return (
     <>

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function Home({ params }: LangParams) {
-  const { lang, dict, photos, photo } = await loadPage(params);
+  const { lang, dict, gallery, photo } = await loadPage(params);
   const hero = photo("pool1");
   const storyPhotos = [photo("exterior2"), photo("pool2"), photo("living1"), photo("bedroom1"), photo("surroundings1")];
   const band = photo("exterior1");
@@ -121,7 +121,7 @@ export default async function Home({ params }: LangParams) {
             <SectionHead eyebrow={dict.galleryPreview.eyebrow} title={dict.galleryPreview.title} />
             <Link href={href(lang, "/gallery")} className="text-link">{dict.common.viewGallery}</Link>
           </div>
-          <Gallery photos={photos.slice(0, 5)} labels={dict.gallery} placeholderLabel={dict.common.photoSoon} preview />
+          <Gallery photos={gallery.slice(0, 5)} labels={dict.gallery} placeholderLabel={dict.common.photoSoon} preview />
         </div>
       </section>
 

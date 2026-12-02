@@ -60,7 +60,7 @@ export default async function AccommodationPage({ params }: LangParams) {
 
       <section className="section section--tight-bottom">
         <div className="container gallery-strip">
-          {[photo("pool1"), photo("living2"), photo("kitchen1")].map((p) => (
+          {[photo("pool1"), photo("living2"), photo("bathroom1")].map((p) => (
             <Reveal key={p.id} className="frame">
               <Photo src={p.src} alt={p.alt} category={p.category} label={dict.common.photoSoon} sizes="(max-width: 700px) 100vw, 33vw" />
             </Reveal>

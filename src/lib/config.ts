@@ -10,8 +10,8 @@ const env = (value: string | undefined) => (value ?? "").trim();
 export type OtaLink = { name: string; url: string };
 
 const otaCandidates: OtaLink[] = [
-  { name: "Airbnb", url: env(process.env.NEXT_PUBLIC_AIRBNB_URL) },
-  { name: "Booking.com", url: env(process.env.NEXT_PUBLIC_BOOKING_COM_URL) },
+  { name: "Airbnb", url: env(process.env.NEXT_PUBLIC_AIRBNB_URL) || "https://www.airbnb.co.id/rooms/1350505403097757894" },
+  { name: "Booking.com", url: env(process.env.NEXT_PUBLIC_BOOKING_COM_URL) || "https://www.booking.com/Pulse-OfHqR9" },
   { name: "Agoda", url: env(process.env.NEXT_PUBLIC_AGODA_URL) },
   { name: "Traveloka", url: env(process.env.NEXT_PUBLIC_TRAVELOKA_URL) },
 ];
@@ -27,13 +27,13 @@ const lng = env(process.env.NEXT_PUBLIC_MAP_LNG);
 
 export const siteConfig = {
   name: "Juanjo Villa",
-  url: env(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000",
+  url: env(process.env.NEXT_PUBLIC_SITE_URL) || "https://juanjo-villa.vercel.app",
   locality: "Sanur",
   region: "Bali",
   country: "Indonesia",
   countryCode: "ID",
-  /** International format, digits only (e.g. 6281234567890). Empty = not configured. */
-  whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
+  /** International format, digits only. Defaults to the number on the owner's Linktree. */
+  whatsappNumber: (env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "628179236626").replace(/\D/g, ""),
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   /** Verified street address. Empty = not supplied yet. */
   address: env(process.env.NEXT_PUBLIC_VILLA_ADDRESS),

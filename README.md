@@ -62,22 +62,11 @@ src/
 public/brand/          logo files (see BRAND.md)
 ```
 
-## Adding the real villa photographs
+## Villa photographs
 
-No property photos were supplied yet, so every image slot shows an art-directed placeholder in the brand palette. To go live with real photography, **drop files into `public/` at these paths** — they are detected automatically at build time, no code change needed:
+The real villa photos live in `public/images/villa/` and are listed in `src/lib/photos.ts` (id, category, file, orientation, optional `focus` for cropping inside the arch frames). Alt text for each photo is in every dictionary under `photos`.
 
-```
-public/images/villa/pool-1.jpg         (hero + main pool shot — use the best image)
-public/images/villa/pool-2.jpg
-public/images/villa/exterior-1.jpg     public/images/villa/exterior-2.jpg
-public/images/villa/bedroom-1.jpg      public/images/villa/bedroom-2.jpg
-public/images/villa/living-1.jpg       public/images/villa/living-2.jpg
-public/images/villa/kitchen-1.jpg      public/images/villa/kitchen-2.jpg
-public/images/villa/surroundings-1.jpg public/images/villa/surroundings-2.jpg
-public/images/journal/<article-slug>.jpg
-```
-
-Use landscape ~2400px wide (portrait for `exterior-1`, `living-1`, `pool-2`, `bedroom-2`, `surroundings-2`, `kitchen-2`). `next/image` handles resizing and modern formats. To add more photos, add entries in `src/lib/photos.ts` and alt text in each dictionary under `photos`.
+To add or replace a photo: put the file in `public/images/villa/`, add or edit its row in `src/lib/photos.ts`, and add its alt text to `src/dictionaries/en.ts`, `id.ts` and `zh.ts`. A registry row whose file does not exist yet renders a placeholder (currently `bedroom-2`) and is left out of the gallery. Journal covers go in `public/images/journal/<article-slug>.jpg`.
 
 ## Configuration & integrations
 

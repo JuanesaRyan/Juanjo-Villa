@@ -12,5 +12,7 @@ export async function loadPage(params: LangParams["params"]) {
   const dict = getDictionary(lang);
   const photos = getPhotos(dict.photos);
   const photo = (id: PhotoId) => photos.find((p) => p.id === id)!;
-  return { lang, dict, photos, photo };
+  // Gallery shows only real photos once any exist; placeholders fill in before that.
+  const gallery = photos.some((p) => p.src) ? photos.filter((p) => p.src) : photos;
+  return { lang, dict, photos, gallery, photo };
 }
