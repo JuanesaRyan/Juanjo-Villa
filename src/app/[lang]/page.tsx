@@ -4,7 +4,8 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Gallery } from "@/components/Gallery";
 import { facilityIcons } from "@/components/Icons";
-import { FinalCta, Faq, LocationPoints, MapEmbed, SectionHead, Testimonials } from "@/components/Sections";
+import { FinalCta, Faq, LocationPoints, MapEmbed, PhotoRibbon, SectionHead, Testimonials } from "@/components/Sections";
+import { Ornament } from "@/components/Ornament";
 import { href } from "@/lib/i18n";
 import { loadPage, type LangParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -15,27 +16,31 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 export default async function Home({ params }: LangParams) {
   const { lang, dict, gallery, photo } = await loadPage(params);
-  const hero = photo("pool1");
+  const heroBg = photo("pool3");
+  const hero = photo("pool2");
   const storyPhotos = [photo("exterior2"), photo("pool2"), photo("living1"), photo("bedroom1"), photo("surroundings1")];
   const band = photo("exterior1");
-  const inset = photo("pool2");
+  const inset = photo("pool1");
 
   return (
     <>
-      {/* Hero — the arch is the one bold element on the page */}
-      <section className="hero">
+      {/* Hero — full-bleed villa photo, the dusk pool held in an arch */}
+      <section className="hero hero--photo">
+        <div className="hero__bg">
+          <Photo src={heroBg.src} alt={heroBg.alt} category="pool" focus="50% 70%" priority sizes="100vw" />
+        </div>
         <div className="container hero__grid">
           <div className="hero__content">
             <p className="hero__brand">{dict.hero.eyebrow}</p>
             <h1 className="display-hero">{dict.hero.title}</h1>
             <p className="hero__text">{dict.hero.text}</p>
             <div className="btn-row">
-              <Link href={`${href(lang, "/contact")}#inquiry`} className="btn">{dict.common.bookStay}</Link>
-              <Link href={href(lang, "/villa")} className="btn btn--outline">{dict.common.explore}</Link>
+              <Link href={`${href(lang, "/contact")}#inquiry`} className="btn btn--light">{dict.common.bookStay}</Link>
+              <Link href={href(lang, "/villa")} className="btn btn--ghost-light">{dict.common.explore}</Link>
             </div>
           </div>
           <div className="frame arch hero__media">
-            <Photo src={hero.src} alt={hero.alt} category="pool" focus={hero.focus} priority sizes="(max-width: 900px) 90vw, 42vw" />
+            <Photo src={hero.src} alt={hero.alt} category="pool" focus={hero.focus} sizes="(max-width: 900px) 0px, 34vw" />
           </div>
         </div>
         <ul className="container hero__facts">
@@ -57,6 +62,7 @@ export default async function Home({ params }: LangParams) {
             </Reveal>
           </div>
           <div className="intro__text">
+            <Ornament className="ornament ornament--intro" />
             <SectionHead eyebrow={dict.intro.eyebrow} title={dict.intro.title} />
             <Reveal>
               <p className="lede lede--xl">{dict.intro.p1}</p>
@@ -67,8 +73,13 @@ export default async function Home({ params }: LangParams) {
         </div>
       </section>
 
+      <PhotoRibbon photos={gallery} />
+
       {/* Highlights */}
-      <section className="section section--dark">
+      <section className="section section--dark section--photo">
+        <div className="section__bg" aria-hidden="true">
+          <Photo src={photo("living2").src} alt="" category="living" sizes="100vw" />
+        </div>
         <div className="container highlights-wrap">
           <SectionHead eyebrow={dict.highlights.eyebrow} title={dict.highlights.title} />
           <ul className="highlights">

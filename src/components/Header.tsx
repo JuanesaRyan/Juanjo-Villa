@@ -50,11 +50,13 @@ export function Header({ lang, nav }: Props) {
   }, [open]);
 
   const rest = pathname.split("/").slice(2).join("/");
+  // Home opens on a full-bleed photo: light header text until the visitor scrolls.
+  const overPhoto = !rest && !scrolled && !open;
   const switchHref = (l: Locale) => `/${l}${rest ? `/${rest}` : ""}`;
   const isActive = (path: string) => (path === "/" ? pathname === `/${lang}` : pathname.startsWith(href(lang, path)));
 
   return (
-    <header className={`header ${scrolled || open ? "is-solid" : ""} ${open ? "is-open" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
+    <header className={`header ${overPhoto ? "is-over" : ""} ${scrolled || open ? "is-solid" : ""} ${open ? "is-open" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
       <a href="#main" className="skip-link">{nav.skip}</a>
       <div className="header__inner">
         <Link href={href(lang)} className="header__logo" aria-label="Juanjo Villa — home">

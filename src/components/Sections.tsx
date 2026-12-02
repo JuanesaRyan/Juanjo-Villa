@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { mapEmbedSrc, mapIsVerified, whatsappHref } from "@/lib/config";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { testimonials } from "@/lib/content";
+import { getPhoto, type Photo as VillaPhoto } from "@/lib/photos";
 
 /** Short label + serif heading used across sections. */
 export function SectionHead({ eyebrow, title, children, align = "left" }: { eyebrow: string; title: string; children?: ReactNode; align?: "left" | "center" }) {
@@ -48,8 +49,12 @@ export function WhatsAppFloat({ dict }: { dict: Dictionary }) {
 }
 
 export function FinalCta({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const bg = getPhoto("pool2", dict.photos);
   return (
     <section className="final-cta">
+      <div className="final-cta__bg" aria-hidden="true">
+        <Photo src={bg.src} alt="" category="pool" focus="50% 25%" sizes="100vw" />
+      </div>
       <Reveal className="container final-cta__content">
         <h2 className="display-1">{dict.finalCta.title}</h2>
         <p>{dict.finalCta.text}</p>
@@ -133,5 +138,28 @@ export function LocationPoints({ dict }: { dict: Dictionary }) {
         </Reveal>
       ))}
     </ul>
+  );
+}
+
+/** Endless strip of villa photos (pauses on hover; static under reduced motion). */
+export function PhotoRibbon({ photos }: { photos: VillaPhoto[] }) {
+  const items = photos.filter((p) => p.src);
+  if (items.length < 4) return null;
+  const strip = (hidden: boolean) => (
+    <ul className="ribbon__track" aria-hidden={hidden || undefined}>
+      {items.map((p, i) => (
+        <li key={p.id} className={`ribbon__item ${i % 3 === 1 ? "ribbon__item--arch" : ""}`}>
+          <Photo src={p.src} alt={hidden ? "" : p.alt} category={p.category} focus={p.focus} sizes="300px" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="ribbon" aria-label="Juanjo Villa">
+      <div className="ribbon__rail">
+        {strip(false)}
+        {strip(true)}
+      </div>
+    </section>
   );
 }
