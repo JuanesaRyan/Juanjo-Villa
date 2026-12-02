@@ -23,7 +23,7 @@ const registry = [
   { id: "living2", category: "living", src: "/images/villa/living-2.jpg", ratio: "landscape" },
   { id: "surroundings2", category: "surroundings", src: "/images/villa/surroundings-2.jpg", ratio: "portrait" },
   { id: "kitchen2", category: "kitchen", src: "/images/villa/kitchen-2.jpg", ratio: "portrait" },
-] as const satisfies readonly { id: string; category: PhotoCategory; src: string; ratio: "landscape" | "portrait" }[];
+] as const satisfies readonly { id: string; category: PhotoCategory; src: string; ratio: "landscape" | "portrait"; focus?: string }[];
 
 export type PhotoId = (typeof registry)[number]["id"];
 

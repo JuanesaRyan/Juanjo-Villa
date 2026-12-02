@@ -19,7 +19,7 @@ export function SectionHead({ eyebrow, title, children, align = "left" }: { eyeb
 }
 
 /** Hero for inner pages: light split — title left, the page's photo in an arch on the right. */
-export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string; image?: { src: string | null; alt: string; category: string } }) {
+export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string; image?: { src: string | null; alt: string; category: string; focus?: string } }) {
   return (
     <section className={`page-hero ${image ? "" : "page-hero--text"}`}>
       <div className="container page-hero__grid">
@@ -30,7 +30,7 @@ export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; ti
         </div>
         {image ? (
           <div className="frame arch page-hero__media">
-            <Photo src={image.src} alt={image.alt} category={image.category} priority sizes="(max-width: 900px) 90vw, 40vw" />
+            <Photo src={image.src} alt={image.alt} category={image.category} focus={image.focus} priority sizes="(max-width: 900px) 90vw, 40vw" />
           </div>
         ) : null}
       </div>
