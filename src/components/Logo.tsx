@@ -35,8 +35,8 @@ export function LogoPrimary({ className }: MarkProps) {
   return (
     <span className={`logo logo--primary ${className ?? ""}`}>
       <Monogram className="logo__mark" />
-      <span className="logo__name">JUANJO</span>
-      <span className="logo__sub">VILLA</span>
+      <span className="logo__name" translate="no">JUANJO</span>
+      <span className="logo__sub" translate="no">VILLA</span>
     </span>
   );
 }
@@ -46,7 +46,7 @@ export function LogoInline({ className }: MarkProps) {
   return (
     <span className={`logo logo--inline ${className ?? ""}`}>
       <Monogram className="logo__mark" />
-      <span className="logo__name">JUANJO <span className="logo__thin">VILLA</span></span>
+      <span className="logo__name" translate="no">JUANJO <span className="logo__thin">VILLA</span></span>
     </span>
   );
 }

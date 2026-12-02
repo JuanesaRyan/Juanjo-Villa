@@ -99,7 +99,7 @@ export function BookingForm({ labels, whatsappNumber }: Props) {
       {hasErrors ? <p className="form__summary" role="alert">{labels.errors.summary}</p> : null}
       <div className="form__grid">
         {field("name", labels.name, { autoComplete: "name" })}
-        {field("email", labels.email, { type: "email", autoComplete: "email" })}
+        {field("email", labels.email, { type: "email", autoComplete: "email", spellCheck: false })}
         {field("whatsapp", labels.whatsapp, { type: "tel", autoComplete: "tel", placeholder: "+62 …", inputMode: "tel" })}
         {field("guests", labels.guests, { type: "number", min: 1, max: 99, inputMode: "numeric" })}
         {field("checkIn", labels.checkIn, { type: "date", min: today })}
