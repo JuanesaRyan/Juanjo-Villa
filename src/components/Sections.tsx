@@ -67,7 +67,7 @@ export function FinalCta({ lang, dict, image }: { lang: Locale; dict: Dictionary
 
 export function Faq({ dict }: { dict: Dictionary }) {
   return (
-    <section className="section">
+    <section className="section section--sand">
       <div className="container split split--faq">
         <SectionHead eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
         <Reveal className="faq">
@@ -87,7 +87,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
 export function Testimonials({ dict }: { dict: Dictionary }) {
   const t = dict.testimonials;
   return (
-    <section className="section section--sand">
+    <section className="section section--quote">
       <div className="container">
         <SectionHead eyebrow={t.eyebrow} title={t.title} align="center" />
         {testimonials.length ? (

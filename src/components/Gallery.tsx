@@ -10,11 +10,15 @@ type Props = {
   labels: Dictionary["gallery"];
   placeholderLabel: string;
   filterable?: boolean;
+  /** Fixed editorial composition for the homepage. */
+  preview?: boolean;
 };
 
-export function Gallery({ photos, labels, placeholderLabel, filterable = false }: Props) {
+export function Gallery({ photos, labels, placeholderLabel, filterable = false, preview = false }: Props) {
   const [filter, setFilter] = useState<PhotoCategory | "all">("all");
   const [index, setIndex] = useState<number | null>(null);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const touchX = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const visible = filter === "all" ? photos : photos.filter((p) => p.category === filter);
@@ -28,7 +32,10 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false }
     if (index === null && dialog.open) dialog.close();
   }, [index]);
 
-  const step = (delta: number) => setIndex((i) => (i === null ? i : (i + delta + visible.length) % visible.length));
+  const step = (delta: 1 | -1) => {
+    setDir(delta);
+    setIndex((i) => (i === null ? i : (i + delta + visible.length) % visible.length));
+  };
 
   return (
     <div className="gallery">
@@ -42,7 +49,7 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false }
         </div>
       ) : null}
 
-      <ul className="masonry">
+      <ul className={`masonry ${preview ? "masonry--preview" : ""}`}>
         {visible.map((p, i) => (
           <li key={p.id} className={`masonry__item masonry__item--${p.ratio}`}>
             <button type="button" className="masonry__btn" onClick={() => setIndex(i)} aria-label={`${labels.open}: ${p.alt}`}>
@@ -56,10 +63,17 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false }
       <dialog ref={dialogRef} className="lightbox" aria-label={labels.title} onClose={() => setIndex(null)} onKeyDown={(e) => {
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
-      }} onClick={(e) => e.target === e.currentTarget && setIndex(null)}>
+      }} onClick={(e) => e.target === e.currentTarget && setIndex(null)}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+        }}>
         {current ? (
           <>
-            <div className="lightbox__stage" key={current.id}>
+            <div className={`lightbox__stage lightbox__stage--${dir > 0 ? "next" : "prev"}`} key={current.id}>
               <PhotoView src={current.src} alt={current.alt} category={current.category} label={labels.categories[current.category]} sizes="100vw" />
             </div>
             <div className="lightbox__bar">

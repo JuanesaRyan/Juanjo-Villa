@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LogoInline } from "./Logo";
 import { href, localeLabels, locales, navItems, type Locale } from "@/lib/locales";
 import type { Dictionary } from "@/lib/i18n";
@@ -17,6 +17,8 @@ type Props = { lang: Locale; nav: Dictionary["nav"] };
 export function Header({ lang, nav }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const [open, setOpen] = useState(false);
   const [prevPath, setPrevPath] = useState(pathname);
 
@@ -27,7 +29,13 @@ export function Header({ lang, nav }: Props) {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // Tuck the bar away while reading downwards; bring it back on any upward scroll.
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      setHidden(y > lastY.current && y > 600);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,7 +54,7 @@ export function Header({ lang, nav }: Props) {
   const isActive = (path: string) => (path === "/" ? pathname === `/${lang}` : pathname.startsWith(href(lang, path)));
 
   return (
-    <header className={`header ${scrolled || open ? "is-solid" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`header ${scrolled || open ? "is-solid" : ""} ${open ? "is-open" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
       <a href="#main" className="skip-link">{nav.skip}</a>
       <div className="header__inner">
         <Link href={href(lang)} className="header__logo" aria-label="Juanjo Villa — home">

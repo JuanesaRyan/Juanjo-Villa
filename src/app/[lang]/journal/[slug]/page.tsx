@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: Props) {
               <p className="notice"><span className="badge">{j.placeholderBadge}</span> {j.placeholderNote}</p>
             ) : null}
             {text.body.map((p, i) => <p key={i} className={i === 0 ? "lede lede--xl" : undefined}>{p}</p>)}
-            <Link href={href(lang, "/journal")} className="text-link">← {j.back}</Link>
+            <Link href={href(lang, "/journal")} className="text-link">{j.back}</Link>
           </Reveal>
         </div>
       </article>

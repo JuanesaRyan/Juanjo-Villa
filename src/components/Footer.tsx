@@ -51,6 +51,7 @@ export function Footer({ lang, dict }: Props) {
           </ul>
         </div>
       </div>
+      <p className="footer__wordmark" aria-hidden="true">JUANJO VILLA</p>
       <div className="container footer__base">
         <span>© <Year /> Juanjo Villa. {footer.rights}</span>
         <span>Sanur · Bali · Indonesia</span>
