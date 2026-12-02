@@ -1,14 +1,14 @@
 import Image from "next/image";
 
-type Tone = "forest" | "sand" | "charcoal" | "bronze";
+type Tone = "mocha" | "stone" | "espresso" | "taupe";
 
 const categoryTone: Record<string, Tone> = {
-  pool: "forest",
-  exterior: "bronze",
-  bedrooms: "sand",
-  living: "sand",
-  kitchen: "charcoal",
-  surroundings: "forest",
+  pool: "mocha",
+  exterior: "taupe",
+  bedrooms: "stone",
+  living: "stone",
+  kitchen: "espresso",
+  surroundings: "mocha",
 };
 
 type Props = {
@@ -19,6 +19,8 @@ type Props = {
   label?: string;
   priority?: boolean;
   sizes?: string;
+  /** CSS object-position for real photos, e.g. "30% 50%" to keep the subject inside an arch. */
+  focus?: string;
   className?: string;
 };
 
@@ -87,12 +89,12 @@ function Scene({ category }: { category: string }) {
  * Renders a real photograph when available, otherwise an art-directed placeholder
  * in the brand palette. Parent must be position:relative with a defined size.
  */
-export function Photo({ src, alt, category = "pool", label, priority, sizes = "100vw", className }: Props) {
+export function Photo({ src, alt, category = "pool", label, priority, sizes = "100vw", className, focus }: Props) {
   if (src) {
-    return <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={`photo ${className ?? ""}`} />;
+    return <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={`photo ${className ?? ""}`} style={focus ? { objectPosition: focus } : undefined} />;
   }
   return (
-    <div className={`photo photo--placeholder tone-${categoryTone[category] ?? "forest"} ${className ?? ""}`} role="img" aria-label={alt}>
+    <div className={`photo photo--placeholder tone-${categoryTone[category] ?? "mocha"} ${className ?? ""}`} role="img" aria-label={alt}>
       <svg className="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <Scene category={category} />
       </svg>

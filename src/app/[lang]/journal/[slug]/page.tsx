@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
-import { FinalCta } from "@/components/Sections";
+import { FinalCta, PageHero } from "@/components/Sections";
 import { articles, type ArticleSlug } from "@/lib/content";
 import { getDictionary, hasLocale, href, locales } from "@/lib/i18n";
 import { publicFile } from "@/lib/photos";
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const { lang, dict, photo } = await loadPage(params);
+  const { lang, dict } = await loadPage(params);
   const article = findArticle(slug);
   if (!article) notFound();
   const j = dict.journal;
@@ -41,16 +40,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="article-hero">
-          <div className="article-hero__media">
-            <Photo src={publicFile(article.cover)} alt={text.title} category={article.tone} priority />
-          </div>
-          <div className="container article-hero__content">
-            <p className="eyebrow eyebrow--light">{j.categories[article.category]}</p>
-            <h1 className="display-1">{text.title}</h1>
-            <p className="page-hero__intro">{text.excerpt}</p>
-          </div>
-        </header>
+        <PageHero eyebrow={j.categories[article.category]} title={text.title} intro={text.excerpt} image={{ src: publicFile(article.cover), alt: text.title, category: article.tone }} />
 
         <div className="section">
           <Reveal className="container prose">
@@ -62,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
           </Reveal>
         </div>
       </article>
-      <FinalCta lang={lang} dict={dict} image={photo("pool1")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

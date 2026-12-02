@@ -7,7 +7,7 @@ import { mapEmbedSrc, mapIsVerified, whatsappHref } from "@/lib/config";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { testimonials } from "@/lib/content";
 
-/** Small uppercase label + serif heading used across sections. */
+/** Short label + serif heading used across sections. */
 export function SectionHead({ eyebrow, title, children, align = "left" }: { eyebrow: string; title: string; children?: ReactNode; align?: "left" | "center" }) {
   return (
     <Reveal className={`section-head section-head--${align}`}>
@@ -18,19 +18,21 @@ export function SectionHead({ eyebrow, title, children, align = "left" }: { eyeb
   );
 }
 
-/** Hero for inner pages: dark band with title, sits behind the transparent header. */
+/** Hero for inner pages: light split — title left, the page's photo in an arch on the right. */
 export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string; image?: { src: string | null; alt: string; category: string } }) {
   return (
-    <section className="page-hero">
-      {image ? (
-        <div className="page-hero__media">
-          <Photo src={image.src} alt={image.alt} category={image.category} priority />
+    <section className={`page-hero ${image ? "" : "page-hero--text"}`}>
+      <div className="container page-hero__grid">
+        <div className="page-hero__content">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="display-1">{title}</h1>
+          {intro ? <p className="page-hero__intro">{intro}</p> : null}
         </div>
-      ) : null}
-      <div className="container page-hero__content">
-        <p className="eyebrow eyebrow--light">{eyebrow}</p>
-        <h1 className="display-1">{title}</h1>
-        {intro ? <p className="page-hero__intro">{intro}</p> : null}
+        {image ? (
+          <div className="frame arch page-hero__media">
+            <Photo src={image.src} alt={image.alt} category={image.category} priority sizes="(max-width: 900px) 90vw, 40vw" />
+          </div>
+        ) : null}
       </div>
     </section>
   );
@@ -45,12 +47,9 @@ export function WhatsAppFloat({ dict }: { dict: Dictionary }) {
   );
 }
 
-export function FinalCta({ lang, dict, image }: { lang: Locale; dict: Dictionary; image: { src: string | null; alt: string } }) {
+export function FinalCta({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <section className="final-cta">
-      <div className="final-cta__media">
-        <Photo src={image.src} alt={image.alt} category="pool" />
-      </div>
       <Reveal className="container final-cta__content">
         <h2 className="display-1">{dict.finalCta.title}</h2>
         <p>{dict.finalCta.text}</p>
@@ -67,7 +66,7 @@ export function FinalCta({ lang, dict, image }: { lang: Locale; dict: Dictionary
 
 export function Faq({ dict }: { dict: Dictionary }) {
   return (
-    <section className="section section--sand">
+    <section className="section section--stone">
       <div className="container split split--faq">
         <SectionHead eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
         <Reveal className="faq">
@@ -124,16 +123,15 @@ export function MapEmbed({ dict }: { dict: Dictionary }) {
 
 export function LocationPoints({ dict }: { dict: Dictionary }) {
   return (
-    <ol className="points">
+    <ul className="points">
       {dict.location.points.map((p, i) => (
         <Reveal as="li" key={p.title} className="points__item" delay={i * 80}>
-          <span className="points__num">{String(i + 1).padStart(2, "0")}</span>
           <div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
           </div>
         </Reveal>
       ))}
-    </ol>
+    </ul>
   );
 }

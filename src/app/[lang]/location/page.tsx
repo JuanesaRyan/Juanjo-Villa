@@ -26,7 +26,7 @@ export default async function LocationPage({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section section--stone">
         <div className="container split">
           <SectionHead eyebrow={dict.location.eyebrow} title={dict.location.title}>
             <p>{dict.location.text}</p>
@@ -43,7 +43,7 @@ export default async function LocationPage({ params }: LangParams) {
         </div>
       </section>
 
-      <FinalCta lang={lang} dict={dict} image={photo("pool1")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

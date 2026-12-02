@@ -22,28 +22,27 @@ export default async function Home({ params }: LangParams) {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — the arch is the one bold element on the page */}
       <section className="hero">
-        <div className="hero__media">
-          <Photo src={hero.src} alt={hero.alt} category="pool" priority />
-        </div>
-        <div className="container hero__content">
-          <p className="hero__brand">JUANJO <span>VILLA</span></p>
-          <h1 className="display-hero">{dict.hero.title}</h1>
-          <p className="hero__text">{dict.hero.text}</p>
-          <div className="btn-row">
-            <Link href={`${href(lang, "/contact")}#inquiry`} className="btn btn--light">{dict.common.bookStay}</Link>
-            <Link href={href(lang, "/villa")} className="btn btn--ghost-light">{dict.common.explore}</Link>
+        <div className="container hero__grid">
+          <div className="hero__content">
+            <p className="hero__brand">{dict.hero.eyebrow}</p>
+            <h1 className="display-hero">{dict.hero.title}</h1>
+            <p className="hero__text">{dict.hero.text}</p>
+            <div className="btn-row">
+              <Link href={`${href(lang, "/contact")}#inquiry`} className="btn">{dict.common.bookStay}</Link>
+              <Link href={href(lang, "/villa")} className="btn btn--outline">{dict.common.explore}</Link>
+            </div>
+          </div>
+          <div className="frame arch hero__media">
+            <Photo src={hero.src} alt={hero.alt} category="pool" focus={hero.focus} priority sizes="(max-width: 900px) 90vw, 42vw" />
           </div>
         </div>
-        <div className="hero__facts">
-          <div className="container hero__facts-inner">
-            <span>{dict.highlights.items[0].title}</span>
-            <span>{dict.highlights.items[1].title}</span>
-            <span>{dict.common.sanurBali}</span>
-            <a href="#intro" className="hero__scroll">{dict.hero.scroll}<span aria-hidden="true" /></a>
-          </div>
-        </div>
+        <ul className="container hero__facts">
+          <li>{dict.highlights.items[0].title}</li>
+          <li>{dict.highlights.items[1].title}</li>
+          <li>{dict.common.sanurBali}</li>
+        </ul>
       </section>
 
       {/* Introduction — two-image collage */}
@@ -69,7 +68,7 @@ export default async function Home({ params }: LangParams) {
       </section>
 
       {/* Highlights */}
-      <section className="section section--forest">
+      <section className="section section--dark">
         <div className="container highlights-wrap">
           <SectionHead eyebrow={dict.highlights.eyebrow} title={dict.highlights.title} />
           <ul className="highlights">
@@ -77,7 +76,6 @@ export default async function Home({ params }: LangParams) {
               const Icon = facilityIcons[i];
               return (
                 <Reveal as="li" key={item.title} className="highlight" delay={i * 90}>
-                  <span className="highlight__num">{String(i + 1).padStart(2, "0")}</span>
                   <Icon />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -107,7 +105,6 @@ export default async function Home({ params }: LangParams) {
                   <Photo src={storyPhotos[i].src} alt={storyPhotos[i].alt} category={storyPhotos[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
                 </div>
                 <div className="mosaic__text">
-                  <span className="story__num">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="display-3">{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
@@ -129,7 +126,7 @@ export default async function Home({ params }: LangParams) {
       </section>
 
       {/* Location */}
-      <section className="section section--sand">
+      <section className="section section--stone">
         <div className="container split split--location">
           <div>
             <SectionHead eyebrow={dict.location.eyebrow} title={dict.location.title}>
@@ -145,7 +142,7 @@ export default async function Home({ params }: LangParams) {
 
       <Testimonials dict={dict} />
       <Faq dict={dict} />
-      <FinalCta lang={lang} dict={dict} image={photo("pool2")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

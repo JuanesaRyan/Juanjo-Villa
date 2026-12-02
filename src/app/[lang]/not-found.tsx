@@ -21,7 +21,7 @@ export default function NotFound() {
         <Monogram className="nf-mark" />
         <h1 className="display-1">{t.title}</h1>
         <p className="page-hero__intro">{t.text}</p>
-        <Link href={href(lang)} className="btn btn--light">{t.cta}</Link>
+        <Link href={href(lang)} className="btn">{t.cta}</Link>
       </div>
     </section>
   );

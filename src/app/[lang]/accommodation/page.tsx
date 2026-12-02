@@ -35,7 +35,6 @@ export default async function AccommodationPage({ params }: LangParams) {
                 <Photo src={rooms[i].src} alt={rooms[i].alt} category="bedrooms" label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
               </div>
               <div className="feature__text">
-                <span className="story__num">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="display-2">{room.name}</h2>
                 <p>{room.text}</p>
                 <dl className="specs">
@@ -48,7 +47,7 @@ export default async function AccommodationPage({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section section--stone">
         <div className="container split">
           <SectionHead eyebrow={a.sharedTitle} title={a.amenitiesTitle}>
             <p>{a.note}</p>
@@ -70,7 +69,7 @@ export default async function AccommodationPage({ params }: LangParams) {
       </section>
 
       <Faq dict={dict} />
-      <FinalCta lang={lang} dict={dict} image={photo("pool2")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

@@ -35,7 +35,6 @@ export default async function VillaPage({ params }: LangParams) {
                 <Photo src={images[i].src} alt={images[i].alt} category={images[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
               </div>
               <div className="feature__text">
-                <span className="story__num">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="display-2">{s.title}</h2>
                 <p>{s.text}</p>
               </div>
@@ -44,7 +43,7 @@ export default async function VillaPage({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="section section--forest">
+      <section className="section section--dark">
         <div className="container">
           <SectionHead eyebrow={dict.highlights.eyebrow} title={v.facilitiesTitle} align="center" />
           <ul className="highlights">
@@ -66,7 +65,7 @@ export default async function VillaPage({ params }: LangParams) {
         </div>
       </section>
 
-      <FinalCta lang={lang} dict={dict} image={photo("pool1")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

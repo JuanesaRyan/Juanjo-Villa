@@ -31,6 +31,8 @@ export type Photo = {
   id: PhotoId;
   category: PhotoCategory;
   ratio: "landscape" | "portrait";
+  /** Optional object-position for the real photo (default centre), e.g. focus: "30% 60%" on a registry row. */
+  focus?: string;
   /** null when the file is not in /public yet */
   src: string | null;
   alt: string;

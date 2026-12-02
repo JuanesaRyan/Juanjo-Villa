@@ -30,7 +30,6 @@ export default async function ExperiencesPage({ params }: LangParams) {
                   <Photo src={images[i].src} alt={images[i].alt} category={images[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
                 </div>
                 <div className="story__text">
-                  <span className="story__num">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="display-3">{item.title}</h2>
                   <p>{item.text}</p>
                 </div>
@@ -40,7 +39,7 @@ export default async function ExperiencesPage({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section section--stone">
         <Reveal className="container narrow center">
           <p className="eyebrow">{dict.nav.journal}</p>
           <h2 className="display-2">{e.journalTitle}</h2>
@@ -49,7 +48,7 @@ export default async function ExperiencesPage({ params }: LangParams) {
         </Reveal>
       </section>
 
-      <FinalCta lang={lang} dict={dict} image={photo("pool2")} />
+      <FinalCta lang={lang} dict={dict} />
     </>
   );
 }

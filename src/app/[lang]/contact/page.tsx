@@ -69,7 +69,7 @@ export default async function ContactPage({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section section--stone">
         <div className="container">
           <p className="eyebrow">{c.locationTitle}</p>
           <h2 className="display-2 spaced">{dict.common.sanurBali}</h2>

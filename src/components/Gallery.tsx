@@ -53,7 +53,7 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false, 
         {visible.map((p, i) => (
           <li key={p.id} className={`masonry__item masonry__item--${p.ratio}`}>
             <button type="button" className="masonry__btn" onClick={() => setIndex(i)} aria-label={`${labels.open}: ${p.alt}`}>
-              <PhotoView src={p.src} alt={p.alt} category={p.category} label={`${labels.categories[p.category]} · ${placeholderLabel}`} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              <PhotoView src={p.src} alt={p.alt} category={p.category} focus={p.focus} label={`${labels.categories[p.category]} · ${placeholderLabel}`} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
               <span className="masonry__caption">{labels.categories[p.category]}</span>
             </button>
           </li>
@@ -74,7 +74,7 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false, 
         {current ? (
           <>
             <div className={`lightbox__stage lightbox__stage--${dir > 0 ? "next" : "prev"}`} key={current.id}>
-              <PhotoView src={current.src} alt={current.alt} category={current.category} label={labels.categories[current.category]} sizes="100vw" />
+              <PhotoView src={current.src} alt={current.alt} category={current.category} focus={current.focus} label={labels.categories[current.category]} sizes="100vw" />
             </div>
             <div className="lightbox__bar">
               <span>{current.alt}</span>

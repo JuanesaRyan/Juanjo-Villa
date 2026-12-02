@@ -92,7 +92,7 @@ export function Header({ lang, nav }: Props) {
             {[...navItems, { key: "journal", path: "/journal" } as const].map((item, i) => (
               <li key={item.key} style={{ transitionDelay: `${80 + i * 40}ms` }}>
                 <Link href={href(lang, item.path)} aria-current={isActive(item.path) ? "page" : undefined}>
-                  <span className="mobile-menu__index">{String(i + 1).padStart(2, "0")}</span>
+
                   {nav[item.key]}
                 </Link>
               </li>
