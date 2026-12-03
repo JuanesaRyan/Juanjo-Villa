@@ -15,5 +15,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Skip Next internals, API, metadata files and anything with a file extension.
-  matcher: ["/((?!_next|api|favicon|icon|apple-icon|opengraph-image|robots.txt|sitemap.xml|.*\\..*).*)"],
+  matcher: ["/((?!_next|api|admin|favicon|icon|apple-icon|opengraph-image|robots.txt|sitemap.xml|.*\\..*).*)"],
 };
