@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Photo as PhotoView } from "./Photo";
-import type { Photo, PhotoCategory } from "@/lib/photos";
+import type { PhotoCategory } from "@/lib/photos";
+import type { SitePhoto as Photo } from "@/sanity/map";
 import type { Dictionary } from "@/lib/i18n";
 
 type Props = {
@@ -22,7 +23,7 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false, 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const visible = filter === "all" ? photos : photos.filter((p) => p.category === filter);
-  const categories = [...new Set(photos.map((p) => p.category))];
+  const categories = [...new Set(photos.map((p) => p.category as PhotoCategory))];
   const current = index === null ? null : visible[index];
 
   useEffect(() => {
@@ -53,8 +54,8 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false, 
         {visible.map((p, i) => (
           <li key={p.id} className={`masonry__item masonry__item--${p.ratio}`}>
             <button type="button" className="masonry__btn" onClick={() => setIndex(i)} aria-label={`${labels.open}: ${p.alt}`}>
-              <PhotoView src={p.src} alt={p.alt} category={p.category} focus={p.focus} label={`${labels.categories[p.category]} · ${placeholderLabel}`} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-              <span className="masonry__caption">{labels.categories[p.category]}</span>
+              <PhotoView src={p.src} alt={p.alt} category={p.category} focus={p.focus} label={`${labels.categories[p.category as PhotoCategory]} · ${placeholderLabel}`} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              <span className="masonry__caption">{labels.categories[p.category as PhotoCategory]}</span>
             </button>
           </li>
         ))}
@@ -74,7 +75,7 @@ export function Gallery({ photos, labels, placeholderLabel, filterable = false, 
         {current ? (
           <>
             <div className={`lightbox__stage lightbox__stage--${dir > 0 ? "next" : "prev"}`} key={current.id}>
-              <PhotoView src={current.src} alt={current.alt} category={current.category} focus={current.focus} label={labels.categories[current.category]} sizes="100vw" />
+              <PhotoView src={current.src} alt={current.alt} category={current.category} focus={current.focus} label={labels.categories[current.category as PhotoCategory]} sizes="100vw" />
             </div>
             <div className="lightbox__bar">
               <span>{current.alt}</span>

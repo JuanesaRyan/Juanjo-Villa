@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./config";
 import { getDictionary, hasLocale, localeLabels, locales, defaultLocale, type Locale } from "./i18n";
+import { getContent } from "./cms";
 
 type PageKey = keyof ReturnType<typeof getDictionary>["meta"]["pages"];
 
 /** Builds title/description/canonical/hreflang/Open Graph for a localized route. */
-export function pageMetadata(lang: string, path: string, page?: PageKey, override?: { title: string; description: string }): Metadata {
+export async function pageMetadata(lang: string, path: string, page?: PageKey, override?: { title: string; description: string }): Promise<Metadata> {
   const locale: Locale = hasLocale(lang) ? lang : defaultLocale;
-  const dict = getDictionary(locale);
+  const dict = await getContent(locale);
   const title = override?.title ?? (page ? dict.meta.pages[page].title : dict.meta.title);
   const description = override?.description ?? (page ? dict.meta.pages[page].description : dict.meta.description);
   const url = `/${locale}${path}`;

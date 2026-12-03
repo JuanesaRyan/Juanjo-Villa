@@ -19,13 +19,13 @@ const roomSpecs: { bed: string | null; capacity: string | null }[] = [
 ];
 
 export default async function AccommodationPage({ params }: LangParams) {
-  const { lang, dict, photo } = await loadPage(params);
+  const { lang, dict, slot } = await loadPage(params);
   const a = dict.accommodation;
-  const rooms = [photo("bedroom1"), photo("bedroom2")];
+  const rooms = [slot("room1"), slot("room2")];
 
   return (
     <>
-      <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro} image={photo("bedroom1")} />
+      <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro} image={slot("heroAccommodation")} />
 
       <section className="section">
         <div className="container">
@@ -60,8 +60,8 @@ export default async function AccommodationPage({ params }: LangParams) {
 
       <section className="section section--tight-bottom">
         <div className="container gallery-strip">
-          {[photo("pool1"), photo("living2"), photo("bathroom1")].map((p) => (
-            <Reveal key={p.id} className="frame">
+          {[slot("accStrip1"), slot("accStrip2"), slot("accStrip3")].map((p, i) => (
+            <Reveal key={i} className="frame">
               <Photo src={p.src} alt={p.alt} category={p.category} label={dict.common.photoSoon} sizes="(max-width: 700px) 100vw, 33vw" />
             </Reveal>
           ))}

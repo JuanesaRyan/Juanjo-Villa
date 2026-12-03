@@ -45,3 +45,27 @@ test("fieldsFrom maps the en dictionary", () => {
   assert.equal(byName(intro, "cta").type, "string");
   assert.equal(byName(intro, "cta").required, true);
 });
+
+import { resolveSlot, toPhoto, pick } from "./map.ts";
+
+const sanityPhoto = { _id: "photo-pool1", category: "pool", ratio: "portrait", alt: { en: "Pool", id: "Kolam" }, image: { asset: { url: "https://cdn.sanity.io/images/x/production/abc.webp" }, hotspot: { x: 0.3, y: 0.6 } } };
+
+test("toPhoto maps a sanity photo for the site", () => {
+  assert.deepEqual(toPhoto(sanityPhoto, "id"), { id: "pool1", category: "pool", ratio: "portrait", src: "https://cdn.sanity.io/images/x/production/abc.webp", focus: "30% 60%", alt: "Kolam" });
+});
+
+test("alt text falls back to English, then empty", () => {
+  assert.equal(toPhoto(sanityPhoto, "zh")!.alt, "Pool");
+  assert.equal(pick({ id: "x" }, "zh"), "");
+});
+
+test("photo without an uploaded image is dropped", () => {
+  assert.equal(toPhoto({ ...sanityPhoto, image: null }, "en"), null);
+});
+
+test("missing slot photo falls back", () => {
+  const fallback = { id: "pool2", category: "pool", ratio: "portrait", src: "/images/villa/pool-2.webp", alt: "Pool" } as const;
+  assert.equal(resolveSlot(null, "en", fallback), fallback);
+  assert.equal(resolveSlot({ ...sanityPhoto, image: null }, "en", fallback), fallback);
+  assert.equal(resolveSlot(sanityPhoto, "en", fallback).id, "pool1");
+});

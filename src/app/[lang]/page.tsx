@@ -15,12 +15,13 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function Home({ params }: LangParams) {
-  const { lang, dict, gallery, photo } = await loadPage(params);
-  const heroBg = photo("pool3");
-  const hero = photo("pool2");
-  const storyPhotos = [photo("exterior2"), photo("pool2"), photo("living1"), photo("bedroom1"), photo("surroundings1")];
-  const band = photo("exterior1");
-  const inset = photo("pool1");
+  const { lang, dict, gallery, slot } = await loadPage(params);
+  const heroBg = slot("homeHero");
+  const hero = slot("homeArch");
+  const storyPhotos = [slot("story1"), slot("story2"), slot("story3"), slot("story4"), slot("story5")];
+  const bandPhoto = slot("band");
+  const band = slot("introMain");
+  const inset = slot("introInset");
 
   return (
     <>
@@ -78,7 +79,7 @@ export default async function Home({ params }: LangParams) {
       {/* Highlights */}
       <section className="section section--dark section--photo">
         <div className="section__bg" aria-hidden="true">
-          <Photo src={photo("living2").src} alt="" category="living" sizes="100vw" />
+          <Photo src={slot("highlightsBg").src} alt="" category="living" sizes="100vw" />
         </div>
         <div className="container highlights-wrap">
           <SectionHead eyebrow={dict.highlights.eyebrow} title={dict.highlights.title} />
@@ -100,7 +101,7 @@ export default async function Home({ params }: LangParams) {
       {/* Villa experience — full-bleed band + editorial mosaic */}
       <section className="band">
         <div className="band__media">
-          <Photo src={storyPhotos[0].src} alt={storyPhotos[0].alt} category={storyPhotos[0].category} sizes="100vw" />
+          <Photo src={bandPhoto.src} alt={bandPhoto.alt} category={bandPhoto.category} focus={bandPhoto.focus} sizes="100vw" />
         </div>
         <Reveal className="container band__content">
           <p className="eyebrow eyebrow--light">{dict.experience.eyebrow}</p>

@@ -5,8 +5,9 @@ import "../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/Sections";
-import { siteConfig } from "@/lib/config";
-import { getDictionary, hasLocale, localeLabels, locales } from "@/lib/i18n";
+import { getContent, getSite } from "@/lib/cms";
+import { siteConfig as defaults } from "@/lib/config";
+import { hasLocale, localeLabels, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 const serif = Cormorant({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
@@ -23,9 +24,9 @@ export const viewport: Viewport = { themeColor: "#F3EEE8", width: "device-width"
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   return {
-    ...pageMetadata(lang, ""),
-    metadataBase: new URL(siteConfig.url),
-    title: { default: getDictionary(hasLocale(lang) ? lang : "en").meta.title, template: "%s · Juanjo Villa" },
+    ...(await pageMetadata(lang, "")),
+    metadataBase: new URL(defaults.url),
+    title: { default: (await getContent(hasLocale(lang) ? lang : "en")).meta.title, template: "%s · Juanjo Villa" },
     applicationName: "Juanjo Villa",
   };
 }
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LangLayout({ children, params }: Props) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = getDictionary(lang);
+  const [dict, siteConfig] = await Promise.all([getContent(lang), getSite()]);
 
   const jsonLd = {
     "@context": "https://schema.org",

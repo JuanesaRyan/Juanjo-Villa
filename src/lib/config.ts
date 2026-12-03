@@ -44,20 +44,22 @@ export const siteConfig = {
 } as const;
 
 /** Builds a wa.me link. Without a configured number WhatsApp lets the user pick a contact. */
-export function whatsappHref(message: string) {
+export function whatsappHref(message: string, number: string = siteConfig.whatsappNumber) {
   const text = encodeURIComponent(message);
-  return siteConfig.whatsappNumber
-    ? `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`
+  return number
+    ? `https://wa.me/${number}?text=${text}`
     : `https://wa.me/?text=${text}`;
 }
 
 /** Google Maps embed (no API key needed). Pins the villa when verified data exists. */
-export function mapEmbedSrc() {
-  const q = siteConfig.geo
-    ? `${siteConfig.geo.lat},${siteConfig.geo.lng}`
-    : siteConfig.address || "Sanur, Denpasar, Bali, Indonesia";
-  const zoom = siteConfig.geo || siteConfig.address ? 16 : 14;
+type MapSite = { geo: { lat: number; lng: number } | null; address: string };
+
+export function mapEmbedSrc(site: MapSite = siteConfig) {
+  const q = site.geo
+    ? `${site.geo.lat},${site.geo.lng}`
+    : site.address || "Sanur, Denpasar, Bali, Indonesia";
+  const zoom = site.geo || site.address ? 16 : 14;
   return `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=${zoom}&output=embed`;
 }
 
-export const mapIsVerified = () => Boolean(siteConfig.geo || siteConfig.address);
+export const mapIsVerified = (site: MapSite = siteConfig) => Boolean(site.geo || site.address);

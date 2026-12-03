@@ -13,13 +13,13 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function VillaPage({ params }: LangParams) {
-  const { lang, dict, photo } = await loadPage(params);
+  const { lang, dict, slot } = await loadPage(params);
   const v = dict.villaPage;
-  const images = [photo("exterior1"), photo("pool2"), photo("living1"), photo("bedroom1")];
+  const images = [slot("villa1"), slot("villa2"), slot("villa3"), slot("villa4")];
 
   return (
     <>
-      <PageHero eyebrow={v.eyebrow} title={v.title} image={photo("exterior2")} />
+      <PageHero eyebrow={v.eyebrow} title={v.title} image={slot("heroVilla")} />
 
       <section className="section">
         <div className="container narrow">

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
-import { articles } from "@/lib/content";
+import { getArticles } from "@/lib/cms";
 import { localeLabels, locales } from "@/lib/locales";
 
 const paths = ["", "/villa", "/accommodation", "/gallery", "/location", "/experiences", "/contact", "/journal"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getArticles("en");
   // Draft journal articles are noindex, so they are left out until published.
   const all = [...paths, ...articles.filter((a) => !a.draft).map((a) => `/journal/${a.slug}`)];
   return all.flatMap((path) =>

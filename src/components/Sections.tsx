@@ -5,8 +5,8 @@ import { Reveal } from "./Reveal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { mapEmbedSrc, mapIsVerified, whatsappHref } from "@/lib/config";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
-import { testimonials } from "@/lib/content";
-import { getPhoto, type Photo as VillaPhoto } from "@/lib/photos";
+import { getPhotoLibrary, getSite, getSlots, getTestimonials } from "@/lib/cms";
+import type { SitePhoto as VillaPhoto } from "@/sanity/map";
 
 /** Short label + serif heading used across sections. */
 export function SectionHead({ eyebrow, title, children, align = "left" }: { eyebrow: string; title: string; children?: ReactNode; align?: "left" | "center" }) {
@@ -39,28 +39,30 @@ export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; ti
   );
 }
 
-export function WhatsAppFloat({ dict }: { dict: Dictionary }) {
+export async function WhatsAppFloat({ dict }: { dict: Dictionary }) {
+  const site = await getSite();
   return (
-    <a className="wa-float" href={whatsappHref(dict.whatsappMessage)} target="_blank" rel="noopener noreferrer" aria-label={dict.common.whatsappFloat}>
+    <a className="wa-float" href={whatsappHref(dict.whatsappMessage, site.whatsappNumber)} target="_blank" rel="noopener noreferrer" aria-label={dict.common.whatsappFloat}>
       <WhatsAppIcon />
       <span className="wa-float__label">{dict.common.whatsappFloat}</span>
     </a>
   );
 }
 
-export function FinalCta({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const bg = getPhoto("pool2", dict.photos);
+export async function FinalCta({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const [site, library] = await Promise.all([getSite(), getPhotoLibrary(lang)]);
+  const bg = (await getSlots(lang, library)).ctaBg;
   return (
     <section className="final-cta">
       <div className="final-cta__bg" aria-hidden="true">
-        <Photo src={bg.src} alt="" category="pool" focus="50% 25%" sizes="100vw" />
+        <Photo src={bg.src} alt="" category="pool" focus={bg.focus ?? "50% 25%"} sizes="100vw" />
       </div>
       <Reveal className="container final-cta__content">
         <h2 className="display-1">{dict.finalCta.title}</h2>
         <p>{dict.finalCta.text}</p>
         <div className="btn-row btn-row--center">
           <Link href={`${href(lang, "/contact")}#inquiry`} className="btn btn--light">{dict.common.reserve}</Link>
-          <a href={whatsappHref(dict.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light">
+          <a href={whatsappHref(dict.whatsappMessage, site.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light">
             <WhatsAppIcon /> {dict.common.whatsapp}
           </a>
         </div>
@@ -88,8 +90,9 @@ export function Faq({ dict }: { dict: Dictionary }) {
 }
 
 /** Shows only genuine reviews from src/lib/content.ts; an honest empty state otherwise. */
-export function Testimonials({ dict }: { dict: Dictionary }) {
+export async function Testimonials({ dict }: { dict: Dictionary }) {
   const t = dict.testimonials;
+  const testimonials = await getTestimonials();
   return (
     <section className="section section--quote">
       <div className="container">
@@ -115,13 +118,14 @@ export function Testimonials({ dict }: { dict: Dictionary }) {
   );
 }
 
-export function MapEmbed({ dict }: { dict: Dictionary }) {
+export async function MapEmbed({ dict }: { dict: Dictionary }) {
+  const site = await getSite();
   return (
     <figure className="map">
       <div className="map__frame">
-        <iframe src={mapEmbedSrc()} title={dict.location.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        <iframe src={mapEmbedSrc(site)} title={dict.location.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>
-      {mapIsVerified() ? null : <figcaption className="map__note">{dict.location.mapPending}</figcaption>}
+      {mapIsVerified(site) ? null : <figcaption className="map__note">{dict.location.mapPending}</figcaption>}
     </figure>
   );
 }

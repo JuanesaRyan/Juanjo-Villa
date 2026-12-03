@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { LogoPrimary } from "./Logo";
 import { Year } from "./Year";
-import { siteConfig, whatsappHref } from "@/lib/config";
+import { whatsappHref } from "@/lib/config";
+import { getSite } from "@/lib/cms";
 import { href, navItems, type Dictionary, type Locale } from "@/lib/i18n";
 
 type Props = { lang: Locale; dict: Dictionary };
 
-export function Footer({ lang, dict }: Props) {
+export async function Footer({ lang, dict }: Props) {
+  const siteConfig = await getSite();
   const { footer, nav } = dict;
   const links = [...navItems, { key: "journal", path: "/journal" } as const];
 
@@ -31,7 +33,7 @@ export function Footer({ lang, dict }: Props) {
           <h2 className="footer__title">{footer.contact}</h2>
           <ul className="footer__list">
             <li>
-              <a href={whatsappHref(dict.whatsappMessage)} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappHref(dict.whatsappMessage, siteConfig.whatsappNumber)} target="_blank" rel="noopener noreferrer">
                 {footer.whatsapp}{siteConfig.whatsappNumber ? ` · +${siteConfig.whatsappNumber}` : ""}
               </a>
             </li>
