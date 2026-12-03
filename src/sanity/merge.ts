@@ -21,7 +21,8 @@ export function mergeContent<T>(code: T, cms: unknown): T {
 export async function safe<T>(fetcher: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await fetcher();
-  } catch {
+  } catch (err) {
+    console.error("[cms] Sanity unavailable, using code content:", err instanceof Error ? err.message : err);
     return fallback;
   }
 }
