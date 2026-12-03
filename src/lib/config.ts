@@ -36,7 +36,9 @@ export const siteConfig = {
   whatsappNumber: (env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "628179236626").replace(/\D/g, ""),
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   /** Verified street address. Empty = not supplied yet. */
-  address: env(process.env.NEXT_PUBLIC_VILLA_ADDRESS),
+  address: env(process.env.NEXT_PUBLIC_VILLA_ADDRESS) || "Villa Juanjo 3B, Jl. Pengiyasan XV No.3b, Sidakarya, Denpasar Selatan, Denpasar City, Bali",
+  /** The villa's own Google Maps place (from the owner). */
+  mapsUrl: env(process.env.NEXT_PUBLIC_MAPS_URL) || "https://maps.app.goo.gl/RZ4njJwtgfTygL859",
   /** Verified coordinates. Both empty = map shows the Sanur area only. */
   geo: lat && lng ? { lat: Number(lat), lng: Number(lng) } : null,
   otaLinks: otaCandidates.filter((o) => o.url),

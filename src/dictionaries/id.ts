@@ -94,6 +94,7 @@ const id: typeof en = {
     ],
     mapTitle: "Peta kawasan Juanjo Villa di Sanur, Bali",
     mapPending: "Peta menampilkan kawasan Sanur. Lokasi tepat vila dibagikan kepada tamu saat pemesanan.",
+    openMap: "Buka di Google Maps",
   },
   testimonials: {
     eyebrow: "Cerita Tamu",

@@ -92,6 +92,7 @@ const en = {
     ],
     mapTitle: "Map of Juanjo Villa's area in Sanur, Bali",
     mapPending: "The map shows the Sanur area. The exact villa location is shared with guests on booking.",
+    openMap: "Open in Google Maps",
   },
   testimonials: {
     eyebrow: "Guest Stories",

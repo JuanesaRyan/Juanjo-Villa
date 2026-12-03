@@ -93,6 +93,7 @@ const zh: typeof en = {
     ],
     mapTitle: "巴厘岛沙努尔 Juanjo Villa 所在区域地图",
     mapPending: "地图显示沙努尔区域。别墅的确切位置将在预订后告知客人。",
+    openMap: "在 Google 地图中打开",
   },
   testimonials: {
     eyebrow: "宾客故事",

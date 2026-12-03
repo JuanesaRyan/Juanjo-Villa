@@ -324,11 +324,15 @@ address { font-style: normal; }
 .points__item { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
 .points h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.3; }
 .points p { color: var(--muted); font-size: 0.95rem; }
-.map__frame { position: relative; aspect-ratio: 4 / 5; background: var(--stone); overflow: hidden; border-radius: 999px 999px 0 0; }
-.map-wide .map__frame { aspect-ratio: 16 / 9; border-radius: 0; }
+/* Rectangular frame: an arch clipped Google's place card and controls. */
+.map__frame { position: relative; aspect-ratio: 4 / 5; min-height: 380px; background: var(--stone); overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px rgba(46, 36, 31, 0.45); }
+.map-wide .map__frame { aspect-ratio: 16 / 9; }
 @media (max-width: 700px) { .map-wide .map__frame { aspect-ratio: 4 / 5; } }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(0.6) sepia(0.2) contrast(0.95); }
-.map__note { margin-top: 0.9rem; font-size: 0.88rem; color: var(--muted); }
+.map__caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.2rem; margin-top: 0.9rem; }
+.map__note { font-size: 0.88rem; color: var(--muted); }
+.map__link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mocha-ink); text-decoration: underline; text-underline-offset: 0.35em; transition: color 0.2s var(--ease); }
+.map__link:hover { color: var(--espresso); }
 .map-offset { position: relative; }
 
 /* ---------- Testimonials & FAQ ---------- */
@@ -510,7 +514,18 @@ body, .section--stone, .section--quote { background-image: var(--grain); }
 
 /* Photo ribbon */
 .ribbon { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6.5rem); overflow: hidden; background-color: var(--stone); background-image: var(--grain); }
+.ribbon__viewport { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; outline-offset: -4px; overscroll-behavior-x: contain; }
+.ribbon__viewport::-webkit-scrollbar { display: none; }
+.ribbon__viewport.is-dragging { cursor: grabbing; }
+.ribbon__viewport.is-dragging .ribbon__item { pointer-events: none; }
+.ribbon__viewport img { user-select: none; -webkit-user-drag: none; }
 .ribbon__rail { display: flex; width: max-content; }
+.ribbon__controls { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+.ribbon__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(59, 47, 40, 0.28); background: transparent; color: var(--espresso); cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease), scale 0.15s ease-out; }
+.ribbon__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.ribbon__btn:hover { background: var(--espresso); color: var(--cream); }
+.ribbon__btn:active { scale: 0.96; }
+.ribbon__btn:focus-visible { outline: 2px solid var(--mocha-ink); outline-offset: 3px; }
 .ribbon__track { display: flex; gap: 1rem; padding-right: 1rem; }
 .ribbon__item { position: relative; flex: none; width: clamp(180px, 20vw, 290px); aspect-ratio: 3 / 4; overflow: hidden; background: var(--taupe); }
 .ribbon__item:nth-child(even) { margin-top: 2.5rem; }
@@ -524,11 +539,7 @@ body, .section--stone, .section--quote { background-image: var(--grain); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero__bg .photo { animation: hero-zoom 9s var(--ease) both; }
-  .ribbon__rail { animation: ribbon 80s linear infinite; }
-  .ribbon:hover .ribbon__rail, .ribbon:focus-within .ribbon__rail { animation-play-state: paused; }
   .ornament { animation: ornament-turn 40s linear infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .ribbon { overflow-x: auto; } }
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
-@keyframes ribbon { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes ornament-turn { to { rotate: 360deg; } }

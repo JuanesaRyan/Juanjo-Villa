@@ -74,7 +74,7 @@ export default async function Home({ params }: LangParams) {
         </div>
       </section>
 
-      <PhotoRibbon photos={gallery} />
+      <PhotoRibbon photos={gallery} dict={dict} />
 
       {/* Highlights */}
       <section className="section section--dark section--photo">

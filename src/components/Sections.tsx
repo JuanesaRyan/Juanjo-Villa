@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
+import { RibbonScroller } from "./RibbonScroller";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { mapEmbedSrc, mapIsVerified, whatsappHref } from "@/lib/config";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
@@ -125,7 +126,14 @@ export async function MapEmbed({ dict }: { dict: Dictionary }) {
       <div className="map__frame">
         <iframe src={mapEmbedSrc(site)} title={dict.location.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>
-      {mapIsVerified(site) ? null : <figcaption className="map__note">{dict.location.mapPending}</figcaption>}
+      <figcaption className="map__caption">
+        {mapIsVerified(site) ? null : <span className="map__note">{dict.location.mapPending}</span>}
+        {site.mapsUrl ? (
+          <a className="map__link" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {dict.location.openMap} <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
+      </figcaption>
     </figure>
   );
 }
@@ -145,8 +153,8 @@ export function LocationPoints({ dict }: { dict: Dictionary }) {
   );
 }
 
-/** Endless strip of villa photos (pauses on hover; static under reduced motion). */
-export function PhotoRibbon({ photos }: { photos: VillaPhoto[] }) {
+/** Endless strip of villa photos: drifts by itself, guests can swipe/drag/step it either way. */
+export function PhotoRibbon({ photos, dict }: { photos: VillaPhoto[]; dict: Dictionary }) {
   const items = photos.filter((p) => p.src);
   if (items.length < 4) return null;
   const strip = (hidden: boolean) => (
@@ -159,11 +167,9 @@ export function PhotoRibbon({ photos }: { photos: VillaPhoto[] }) {
     </ul>
   );
   return (
-    <section className="ribbon" aria-label="Juanjo Villa">
-      <div className="ribbon__rail">
-        {strip(false)}
-        {strip(true)}
-      </div>
-    </section>
+    <RibbonScroller label={dict.gallery.title} prevLabel={dict.gallery.prev} nextLabel={dict.gallery.next}>
+      {strip(false)}
+      {strip(true)}
+    </RibbonScroller>
   );
 }

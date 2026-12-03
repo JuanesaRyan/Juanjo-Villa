@@ -64,7 +64,7 @@ export async function getSlots(lang: Locale, library: SitePhoto[]): Promise<Reco
   ) as Record<SlotName, SitePhoto>;
 }
 
-type SanitySettings = Partial<Record<"whatsappNumber" | "email" | "address" | "airbnb" | "bookingCom" | "agoda" | "traveloka" | "instagram" | "facebook" | "tiktok", string>> & {
+type SanitySettings = Partial<Record<"whatsappNumber" | "email" | "address" | "mapsUrl" | "airbnb" | "bookingCom" | "agoda" | "traveloka" | "instagram" | "facebook" | "tiktok", string>> & {
   geo?: { lat: number; lng: number } | null;
 };
 
@@ -77,6 +77,7 @@ export type Site = {
   whatsappNumber: string;
   email: string;
   address: string;
+  mapsUrl: string;
   geo: { lat: number; lng: number } | null;
   otaLinks: { name: string; url: string }[];
   socials: { name: string; url: string }[];
@@ -96,6 +97,7 @@ export async function getSite(): Promise<Site> {
       whatsappNumber: (s.whatsappNumber ?? codeSite.whatsappNumber).replace(/\D/g, ""),
       email: s.email ?? codeSite.email,
       address: s.address ?? codeSite.address,
+      mapsUrl: s.mapsUrl ?? codeSite.mapsUrl,
       geo: s.geo ? { lat: s.geo.lat, lng: s.geo.lng } : codeSite.geo,
       otaLinks: [link("Airbnb", s.airbnb, codeUrl("Airbnb")), link("Booking.com", s.bookingCom, codeUrl("Booking.com")), link("Agoda", s.agoda, codeUrl("Agoda")), link("Traveloka", s.traveloka, codeUrl("Traveloka"))].filter((l) => l.url),
       socials: [link("Instagram", s.instagram, codeUrl("Instagram")), link("Facebook", s.facebook, codeUrl("Facebook")), link("TikTok", s.tiktok, codeUrl("TikTok"))].filter((l) => l.url),
