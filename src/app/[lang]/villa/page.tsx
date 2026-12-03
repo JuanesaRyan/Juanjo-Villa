@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { facilityIcons } from "@/components/Icons";
 import { FinalCta, PageHero, SectionHead } from "@/components/Sections";
 import { href } from "@/lib/i18n";
+import { cycle } from "@/sanity/map";
 import { loadPage, type LangParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export default async function VillaPage({ params }: LangParams) {
           {v.sections.map((s, i) => (
             <Reveal key={s.title} className={`feature ${i % 2 ? "feature--reverse" : ""}`}>
               <div className="frame">
-                <Photo src={images[i].src} alt={images[i].alt} category={images[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
+                <Photo src={cycle(images, i).src} alt={cycle(images, i).alt} category={cycle(images, i).category} focus={cycle(images, i).focus} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
               </div>
               <div className="feature__text">
                 <h2 className="display-2">{s.title}</h2>
@@ -48,7 +49,7 @@ export default async function VillaPage({ params }: LangParams) {
           <SectionHead eyebrow={dict.highlights.eyebrow} title={v.facilitiesTitle} align="center" />
           <ul className="highlights">
             {dict.highlights.items.map((item, i) => {
-              const Icon = facilityIcons[i];
+              const Icon = cycle(facilityIcons, i);
               return (
                 <Reveal as="li" key={item.title} className="highlight" delay={i * 90}>
                   <Icon />

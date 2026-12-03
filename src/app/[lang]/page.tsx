@@ -7,6 +7,7 @@ import { facilityIcons } from "@/components/Icons";
 import { FinalCta, Faq, LocationPoints, MapEmbed, PhotoRibbon, SectionHead, Testimonials } from "@/components/Sections";
 import { Ornament } from "@/components/Ornament";
 import { href } from "@/lib/i18n";
+import { cycle } from "@/sanity/map";
 import { loadPage, type LangParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -45,8 +46,7 @@ export default async function Home({ params }: LangParams) {
           </div>
         </div>
         <ul className="container hero__facts">
-          <li>{dict.highlights.items[0].title}</li>
-          <li>{dict.highlights.items[1].title}</li>
+          {dict.highlights.items.slice(0, 2).map((item) => <li key={item.title}>{item.title}</li>)}
           <li>{dict.common.sanurBali}</li>
         </ul>
       </section>
@@ -85,7 +85,7 @@ export default async function Home({ params }: LangParams) {
           <SectionHead eyebrow={dict.highlights.eyebrow} title={dict.highlights.title} />
           <ul className="highlights">
             {dict.highlights.items.map((item, i) => {
-              const Icon = facilityIcons[i];
+              const Icon = cycle(facilityIcons, i);
               return (
                 <Reveal as="li" key={item.title} className="highlight" delay={i * 90}>
                   <Icon />
@@ -114,7 +114,7 @@ export default async function Home({ params }: LangParams) {
             {dict.experience.items.map((item, i) => (
               <Reveal as="li" key={item.title} className={`mosaic__item mosaic__item--${i + 1}`} delay={(i % 2) * 120}>
                 <div className="frame">
-                  <Photo src={storyPhotos[i].src} alt={storyPhotos[i].alt} category={storyPhotos[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
+                  <Photo src={cycle(storyPhotos, i).src} alt={cycle(storyPhotos, i).alt} category={cycle(storyPhotos, i).category} focus={cycle(storyPhotos, i).focus} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
                 </div>
                 <div className="mosaic__text">
                   <h3 className="display-3">{item.title}</h3>

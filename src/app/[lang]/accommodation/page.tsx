@@ -3,6 +3,7 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { FinalCta, Faq, PageHero, SectionHead } from "@/components/Sections";
 import { loadPage, type LangParams } from "@/lib/page";
+import { cycle } from "@/sanity/map";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
@@ -32,14 +33,14 @@ export default async function AccommodationPage({ params }: LangParams) {
           {a.bedrooms.map((room, i) => (
             <Reveal key={room.name} className={`feature ${i % 2 ? "feature--reverse" : ""}`}>
               <div className="frame">
-                <Photo src={rooms[i].src} alt={rooms[i].alt} category="bedrooms" label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
+                <Photo src={cycle(rooms, i).src} alt={cycle(rooms, i).alt} focus={cycle(rooms, i).focus} category="bedrooms" label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 55vw" />
               </div>
               <div className="feature__text">
                 <h2 className="display-2">{room.name}</h2>
                 <p>{room.text}</p>
                 <dl className="specs">
-                  <div><dt>{a.bedLabel}</dt><dd>{roomSpecs[i].bed ?? dict.common.toBeConfirmed}</dd></div>
-                  <div><dt>{a.capacityLabel}</dt><dd>{roomSpecs[i].capacity ?? dict.common.toBeConfirmed}</dd></div>
+                  <div><dt>{a.bedLabel}</dt><dd>{cycle(roomSpecs, i).bed ?? dict.common.toBeConfirmed}</dd></div>
+                  <div><dt>{a.capacityLabel}</dt><dd>{cycle(roomSpecs, i).capacity ?? dict.common.toBeConfirmed}</dd></div>
                 </dl>
               </div>
             </Reveal>

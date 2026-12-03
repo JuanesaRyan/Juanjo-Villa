@@ -69,3 +69,24 @@ test("missing slot photo falls back", () => {
   assert.equal(resolveSlot({ ...sanityPhoto, image: null }, "en", fallback), fallback);
   assert.equal(resolveSlot(sanityPhoto, "en", fallback).id, "pool1");
 });
+
+import { cycle } from "./map.ts";
+import { clientOptions } from "./env.ts";
+import { FIXED } from "./generate.ts";
+
+test("lists tied to page slots are fixed length in Studio", () => {
+  const fields = fieldsFrom(en, SKIP);
+  const at = (path: string) => path.split(".").reduce<FieldDef | undefined>((f, name) => (f ? f.fields : fields)?.find((x) => x.name === name), undefined)!;
+  for (const [path, length] of Object.entries(FIXED)) assert.equal(at(path).length, length, path);
+  assert.equal(FIXED["highlights.items"], en.highlights.items.length);
+  assert.equal(at("faq.items").length, undefined); // free-length lists stay free
+});
+
+test("cycle never runs off the end of a list", () => {
+  assert.equal(cycle(["a", "b"], 3), "b");
+  assert.equal(cycle(["a"], 0), "a");
+});
+
+test("sanity client gives up quickly instead of hanging the page", () => {
+  assert.ok(clientOptions.timeout > 0 && clientOptions.timeout <= 10_000);
+});

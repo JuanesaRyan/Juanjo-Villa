@@ -4,6 +4,7 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { FinalCta, PageHero } from "@/components/Sections";
 import { href } from "@/lib/i18n";
+import { cycle } from "@/sanity/map";
 import { loadPage, type LangParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -27,7 +28,7 @@ export default async function ExperiencesPage({ params }: LangParams) {
             {e.items.map((item, i) => (
               <Reveal as="li" key={item.title} className={`story__item story__item--${i % 2 ? "b" : "a"}`}>
                 <div className="frame">
-                  <Photo src={images[i].src} alt={images[i].alt} category={images[i].category} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
+                  <Photo src={cycle(images, i).src} alt={cycle(images, i).alt} category={cycle(images, i).category} focus={cycle(images, i).focus} label={dict.common.photoSoon} sizes="(max-width: 900px) 100vw, 50vw" />
                 </div>
                 <div className="story__text">
                   <h2 className="display-3">{item.title}</h2>

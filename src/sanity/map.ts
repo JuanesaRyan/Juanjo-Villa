@@ -9,6 +9,9 @@ export type SanityPhoto = {
   image?: { asset?: { url?: string } | null; hotspot?: { x: number; y: number } | null } | null;
 } | null;
 
+/** Item i of a list, wrapping around: a list edited to a different length never crashes the page. */
+export const cycle = <T>(list: readonly T[], i: number): T => list[i % list.length];
+
 /** Text in the visitor's language, else English, else empty. */
 export const pick = (value: Record<string, string | undefined> | null | undefined, lang: string) => value?.[lang] || value?.en || "";
 

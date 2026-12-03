@@ -9,6 +9,7 @@ const toSanity = (f: FieldDef): Record<string, unknown> => ({
   type: f.type,
   ...(f.type === "text" ? { rows: 3 } : {}),
   ...(f.required ? { validation: (r: { required: () => unknown }) => r.required() } : {}),
+  ...(f.length ? { validation: (r: { length: (n: number) => unknown }) => r.length(f.length!), description: `Exactly ${f.length} items — each one is paired with a photo or icon on the page.` } : {}),
   ...(f.fields ? { fields: f.fields.map(toSanity), options: { collapsible: true, collapsed: true } } : {}),
   ...(f.of ? { of: f.of.map((o) => ({ ...toSanity(o), name: undefined })) } : {}),
 });

@@ -45,7 +45,9 @@ async function main() {
 
   // 1. Website text, one document per language (photo alt text and articles live elsewhere).
   for (const lang of langs) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- photos and articles are their own documents
     const { photos: _photos, journal, ...rest } = dicts[lang];
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { articles: _articles, ...journalRest } = journal;
     tx.createOrReplace({ _id: `translations-${lang}`, _type: "translations", language: lang, ...(withKeys({ ...rest, journal: journalRest }) as object) });
   }

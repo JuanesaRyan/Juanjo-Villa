@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "next-sanity";
-import { apiVersion, dataset, projectId } from "@/sanity/env";
+import { clientOptions } from "@/sanity/env";
 import { mergeContent, safe } from "@/sanity/merge";
 import { pick, resolveSlot, toPhoto, type SanityPhoto, type SitePhoto } from "@/sanity/map";
 import { SLOTS, type SlotName } from "@/sanity/slots";
@@ -10,14 +10,29 @@ import { articles as codeArticles, testimonials as codeTestimonials, type Journa
 import { getDictionary, type Dictionary, type Locale } from "./i18n";
 import { getPhotos, publicFile } from "./photos";
 
-const client = createClient({ projectId, dataset, apiVersion, useCdn: true, perspective: "published" });
+const client = createClient(clientOptions);
+const FAILED = "__sanity_failed__";
 
 /** Every Sanity read goes through here: cached, refreshed at most every 60 s after an editor publishes. */
-async function query<T>(groq: string, params: Record<string, string> = {}): Promise<T> {
+async function cachedQuery(groq: string, params: Record<string, string>): Promise<unknown> {
   "use cache";
-  cacheLife({ revalidate: 60 });
   cacheTag("sanity");
-  return client.fetch<T>(groq, params);
+  try {
+    const data = await client.fetch(groq, params);
+    cacheLife({ revalidate: 60 });
+    return data;
+  } catch (err) {
+    // Cache the failure only briefly, so the page retries Sanity soon instead of freezing on code content.
+    console.error("[cms] Sanity request failed:", err instanceof Error ? err.message : err);
+    cacheLife({ revalidate: 10, expire: 60 });
+    return FAILED;
+  }
+}
+
+async function query<T>(groq: string, params: Record<string, string> = {}): Promise<T> {
+  const data = await cachedQuery(groq, params);
+  if (data === FAILED) throw new Error("Sanity unavailable");
+  return data as T;
 }
 
 const PHOTO = `_id, category, ratio, alt, image{ hotspot, asset->{ url } }`;
