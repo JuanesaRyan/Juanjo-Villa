@@ -62,6 +62,21 @@ src/
 public/brand/          logo files (see BRAND.md)
 ```
 
+## Editing the site (admin)
+
+Open **/admin** (e.g. https://juanjo-villa.vercel.app/admin) on any phone, tablet or computer and log in with the Sanity account that owns the project. Changes go live about a minute after **Publish**.
+
+| Menu | What you edit |
+| --- | --- |
+| Website text → English / Bahasa Indonesia / 中文 | Every heading, paragraph, button, FAQ and form label on the site |
+| Page photos | Which photo appears in each spot of each page |
+| Photo library | Upload, replace, describe (3 languages), categorise and order photos; set the focus point with the crop tool |
+| Journal articles | Add or edit travel-guide articles (unpublish to hide one) |
+| Guest reviews | Genuine reviews only |
+| Contact & links | WhatsApp, email, address, map pin, Airbnb / Booking.com / social links |
+
+How it works: content lives in the Sanity project `tnk8szpf` (dataset `production`). The site reads it through `src/lib/cms.ts`; anything missing, or Sanity being unreachable, falls back to the content in the code (`src/dictionaries`, `src/lib/photoRegistry.ts`, `src/lib/config.ts`), so the site never goes blank. Invite more editors at https://www.sanity.io/manage. `scripts/seed-sanity.ts` was the one-time migration — do not re-run it after editing has started (it overwrites the admin content).
+
 ## Villa photographs
 
 The real villa photos live in `public/images/villa/` and are listed in `src/lib/photos.ts` (id, category, file, orientation, optional `focus` for cropping inside the arch frames). Alt text for each photo is in every dictionary under `photos`.
