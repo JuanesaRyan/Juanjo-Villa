@@ -1,0 +1,21 @@
+{
+  "name": "@juanjo/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sanity content database: schemas, Studio config, seed script",
+  "type": "module",
+  "exports": {
+    "./sanity.config": "./sanity.config.ts",
+    "./sanity/*": "./sanity/*.ts",
+    "./sanity/schemaTypes": "./sanity/schemaTypes/index.ts"
+  },
+  "scripts": {
+    "test": "node --test sanity/*.test.ts"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.17.0",
+    "@sanity/vision": "^6.27.0",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  }
+}

@@ -2,32 +2,13 @@
   "name": "juanjo-villa",
   "version": "0.1.0",
   "private": true,
+  "workspaces": ["database", "backend", "frontend"],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "node --test src/lib/*.test.ts src/sanity/*.test.ts"
-  },
-  "dependencies": {
-    "@sanity/client": "^8.17.0",
-    "@sanity/image-url": "^2.2.0",
-    "@sanity/vision": "^6.27.0",
-    "next": "16.4.6",
-    "next-sanity": "^13.5.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "sanity": "^6.27.0",
-    "server-only": "^0.0.1",
-    "styled-components": "^6.7.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "typescript": "^5"
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w frontend",
+    "lint": "npm run lint -w frontend",
+    "test": "npm test --workspaces"
   },
   "engines": {
     "node": ">=22"

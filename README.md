@@ -3,13 +3,13 @@
 Website for **Juanjo Villa** — a private two-bedroom villa with a private swimming pool in Sanur, Bali.
 Tropical contemporary luxury: calm, intimate, editorial.
 
-Built with Next.js 16 (App Router, Cache Components), React 19 and TypeScript. No UI framework — one hand-written design system in `src/app/globals.css`.
+Built with Next.js 16 (App Router, Cache Components), React 19 and TypeScript. No UI framework — one hand-written design system in `frontend/src/app/globals.css`.
 
 ## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in what you have
+cp frontend/.env.example frontend/.env.local   # then fill in what you have
 npm run dev                  # http://localhost:3000
 ```
 
@@ -19,7 +19,7 @@ npm run dev                  # http://localhost:3000
 | `npm run build` | Production build (type-checks and prerenders every page) |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
-| `npm test` | Unit tests for inquiry validation (`node --test`) |
+| `npm test` | Unit tests in all three folders (`node --test`) |
 
 Requires Node.js 22+.
 
@@ -37,30 +37,32 @@ Requires Node.js 22+.
 | `/[lang]/journal` and `/[lang]/journal/[slug]` | Bali travel guide (placeholder drafts, `noindex` until published) |
 | `/api/inquiry` | Validates inquiries server-side and forwards them to a webhook |
 
-Languages: English (default), Bahasa Indonesia, 中文 — `/en`, `/id`, `/zh`. Locale-less URLs redirect (`src/proxy.ts`) to the last language the visitor picked, else English.
+Languages: English (default), Bahasa Indonesia, 中文 — `/en`, `/id`, `/zh`. Locale-less URLs redirect (`frontend/src/proxy.ts`) to the last language the visitor picked, else English.
 
 SEO: per-page titles/descriptions, canonical + `hreflang` alternates, Open Graph/Twitter, generated OG image and favicons, `sitemap.xml`, `robots.txt`, `LodgingBusiness` JSON-LD.
 
 ## Project structure
 
+Three folders, linked as npm workspaces from the root `package.json`. It is still one website with one deploy (Vercel Root Directory = `frontend`).
+
 ```
-src/
-  app/
-    [lang]/            localized pages, layout, template (page transition), not-found
-    api/inquiry/       reservation inquiry endpoint
-    globals.css        design tokens + all styles
-    icon.svg, apple-icon.tsx, opengraph-image.tsx, sitemap.ts, robots.ts, manifest.ts
-  components/          Header, Footer, Logo, Photo, Gallery, BookingForm, Sections, Reveal…
-  dictionaries/        en.ts (source of truth), id.ts, zh.ts
-  lib/
-    config.ts          all env-driven settings (WhatsApp, OTA, map, socials)
-    i18n.ts, locales.ts
-    photos.ts          photo registry (auto-detects files in /public)
-    content.ts         testimonials + journal article list
-    inquiry.ts         shared form validation (+ inquiry.test.ts)
-    seo.ts             metadata helper
-public/brand/          logo files (see BRAND.md)
+database/              @juanjo/database — the Sanity content database
+  sanity/              schemas, Studio desk, field generator, page photo slots, merge/map helpers (+ cms.test.ts)
+  sanity.config.ts     Studio config (mounted by the frontend at /admin)
+  scripts/seed-sanity.ts  one-time migration — do not re-run
+backend/               @juanjo/backend — server logic
+  inquiry.ts           form data shape + validation (+ inquiry.test.ts), shared with the form
+  inquiry-handler.ts   /api/inquiry: validates and forwards to the webhook (+ test)
+frontend/              @juanjo/frontend — the Next.js website
+  src/app/             [lang] pages, admin, api/inquiry (calls the backend), globals.css, SEO files
+  src/components/      Header, Footer, Photo, Gallery, BookingForm, Sections, RibbonScroller…
+  src/dictionaries/    en.ts (source of truth), id.ts, zh.ts
+  src/lib/             cms.ts (reads Sanity), config.ts, i18n, photos, content, seo
+  public/              photos, logo files (see BRAND.md)
+  .env.local           secrets (git-ignored)
 ```
+
+Elsewhere in this README, `src/…` and `public/…` paths are inside `frontend/`.
 
 ## Editing the site (admin)
 
@@ -75,7 +77,7 @@ Open **/admin** (e.g. https://juanjo-villa.vercel.app/admin) on any phone, table
 | Guest reviews | Genuine reviews only |
 | Contact & links | WhatsApp, email, address, map pin, Airbnb / Booking.com / social links |
 
-How it works: content lives in the Sanity project `tnk8szpf` (dataset `production`). The site reads it through `src/lib/cms.ts`; anything missing, or Sanity being unreachable, falls back to the content in the code (`src/dictionaries`, `src/lib/photoRegistry.ts`, `src/lib/config.ts`), so the site never goes blank. Invite more editors at https://www.sanity.io/manage. `scripts/seed-sanity.ts` was the one-time migration — do not re-run it after editing has started (it overwrites the admin content).
+How it works: content lives in the Sanity project `tnk8szpf` (dataset `production`). The site reads it through `frontend/src/lib/cms.ts`; anything missing, or Sanity being unreachable, falls back to the content in the code (`src/dictionaries`, `src/lib/photoRegistry.ts`, `src/lib/config.ts`), so the site never goes blank. Invite more editors at https://www.sanity.io/manage. `database/scripts/seed-sanity.ts` was the one-time migration — do not re-run it after editing has started (it overwrites the admin content).
 
 ## Villa photographs
 
@@ -85,13 +87,13 @@ To add or replace a photo: put the file in `public/images/villa/`, add or edit i
 
 ## Configuration & integrations
 
-Everything is set through environment variables — see `.env.example`. Nothing is faked: when a value is missing, the UI says so politely.
+Everything is set through environment variables — see `frontend/.env.example`. Nothing is faked: when a value is missing, the UI says so politely.
 
 - **WhatsApp booking** — `NEXT_PUBLIC_WHATSAPP_NUMBER`. Floating button + CTAs open WhatsApp with the prefilled message. Without a number, WhatsApp opens and lets the guest choose the contact.
 - **OTA links** — `NEXT_PUBLIC_AIRBNB_URL`, `NEXT_PUBLIC_BOOKING_COM_URL`, `NEXT_PUBLIC_AGODA_URL`, `NEXT_PUBLIC_TRAVELOKA_URL`. These are plain external links, not a live integration.
 - **Map** — set `NEXT_PUBLIC_MAP_LAT`/`NEXT_PUBLIC_MAP_LNG` (or `NEXT_PUBLIC_VILLA_ADDRESS`) once verified. Until then the map shows the Sanur area with a note.
 - **Inquiry form** — validates on the client and again on the server. With `INQUIRY_WEBHOOK_URL` set, validated inquiries are POSTed there as JSON. Without it, the guest is handed off to WhatsApp with the details pre-filled. The site never presents an inquiry as a confirmed reservation.
-- **Future booking engine** — replace the webhook forwarding in `src/app/api/inquiry/route.ts` (or add `/api/availability`, `/api/rates`) and swap `BookingForm`'s submit handler. The form's data shape (`src/lib/inquiry.ts`) is the contract.
+- **Future booking engine** — replace the webhook forwarding in `backend/inquiry-handler.ts` (or add `/api/availability`, `/api/rates`) and swap `BookingForm`'s submit handler. The form's data shape (`backend/inquiry.ts`) is the contract.
 
 ## Content rules (please keep)
 

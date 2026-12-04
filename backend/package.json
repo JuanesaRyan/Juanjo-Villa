@@ -1,0 +1,13 @@
+{
+  "name": "@juanjo/backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server logic: reservation inquiry validation and delivery",
+  "type": "module",
+  "exports": {
+    "./*": "./*.ts"
+  },
+  "scripts": {
+    "test": "node --test *.test.ts"
+  }
+}
